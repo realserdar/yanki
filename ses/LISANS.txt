@@ -1,0 +1,37 @@
+Ses efektleri
+
+"Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+(c) 2015 Oculus VR, LLC
+
+Alındığı yer: https://github.com/facebookincubator/Meta-open-sound (corpora/oculus-audio-pack)
+Yapılan değişiklikler: sesler kırpıldı, sonları yumuşatıldı, tek kanala indirildi, MP3'e çevrildi ve yeniden adlandırıldı.
+Oculus VR bu oyunu desteklemiyor ya da onaylamıyor.
+
+Dosya              Özgün adı
+kirmizi-ciglik     CREAHmn_TrollEffort_OS_01
+mavi-ciglik        CREAHmn_OgreEffort_OS_01
+koro-1             VOXEfrt_Female02Effort_OS_01
+koro-2             VOXEfrt_Male01Effort_OS_01
+koro-3             VOXEfrt_Female01Effort_OS_01
+nara               CREAHmn_GiantEffort_OS_01
+kirmizi-ah-1..3    CREAHmn_TrollHurt_OS_01..03
+mavi-ah-1..3       CREAHmn_OgreHurt_OS_01..03
+kirmizi-gul        CREAHmn_TrollLaugh_OS_02
+mavi-gul           CREAHmn_OgreLaugh_OS_03
+yumruk             FGHTImpt_PunchHardest_OS_01
+darbe              FGHTImpt_PunchRegular_OS_02
+sek                TOONBoing_BounceCartoony_OS_01
+dokun              UIClick_CasualPopsConfirm_OS_01
+sec                UIClick_CasualOpen_OS_01
+hazir              UIClick_CasualMusicalConfirm_OS_01
+hata               UIAlert_CasualPopsError_OS_01
+balon              UIAlert_Notification_OS_05
+tik                UIClick_WoodConfirm_OS_01
+gecis              WHSH_WhooshMedium_OS_01
+geldi              UIAlert_MusicTone_OS_01
+tur-iyi            UIMisc_Powerup_OS_02
+tur-kotu           UIAlert_CasualMusicalError_OS_01
+tur-esit           UIAlert_Notification_OS_02
+mac-iyi            MUSCStngr_VictoryMallet_OS_01
+mac-kotu           MUSCStngr_LossMallet_OS_01
+mac-esit           MUSCStngr_BanjoHumorous_OS_01
