@@ -529,7 +529,7 @@ requestAnimationFrame(frame);
     else onlineSheet(code);
   }
 }
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { /* çevrimdışı kopya olmadan da oynanır */ });
 
 // Konsoldan bakmak ve denemek için
 window.yanki = { planner, renderer, ui, get match() { return match; }, get room() { return room; } };
