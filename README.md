@@ -51,10 +51,13 @@ Bu aktarıcılar herkese açık ve ücretsizdir, kesintisiz çalışma garantisi
 | `js/bot.js` | Yapay rakip |
 | `js/planner.js` | Rota çizme ve nişan |
 | `js/render.js` | Çizim ve maç afişi |
-| `js/audio.js` | Üretilen sesler ve tur tur büyüyen müzik |
+| `js/audio.js` | Ses efektleri ve tur tur büyüyen müzik |
+| `ses/` | Efekt kayıtları ve lisansı |
 | `js/net.js` | MQTT istemcisi ve oda |
 | `js/match.js`, `js/main.js` | Maç akışı ve ekranlar |
 
 Kural veya harita değişirse `PROTO` sayısını artır, eski sürümle yeni sürüm eşleşmesin.
+
+Ses efektleri: "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kırpıldı, MP3'e çevrildi, yeniden adlandırıldı. Ayrıntı: `ses/LISANS.txt`.
 
 Yazı tipleri: Dela Gothic One ve Familjen Grotesk, SIL Open Font License 1.1 (`fonts/`).
