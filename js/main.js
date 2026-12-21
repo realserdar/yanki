@@ -92,11 +92,13 @@ const ui = {
     readyFn = fn;
     deadline = until;
     clearInterval(clockTimer);
+    let said = 6;
     const draw = () => {
       if (!deadline) { $('clock').textContent = ''; $('clock').className = ''; return; }
       const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       $('clock').textContent = `${left} sn`;
       $('clock').className = left <= 10 ? 'az' : '';
+      if (left < said && left > 0) { said = left; sound.count(); } // son 5 saniye
       if (left <= 0) readyFn?.();
     };
     draw();
@@ -151,7 +153,7 @@ const ui = {
     const d = $('d-hand');
     d.oncancel = (e) => e.preventDefault();
     d.showModal();
-    return new Promise((res) => { d.onclose = () => { sound.unlock(); res(); }; });
+    return new Promise((res) => { d.onclose = res; });
   },
 };
 
@@ -258,6 +260,7 @@ async function finish() {
   const b = score[1 - viewer];
   const local = opts.mode === 'local';
   show('result');
+  sound.finale(local ? Math.abs(a - b) : a - b);
   $('result-title').textContent = a === b ? 'Berabere' : local ? (a > b ? 'Kırmızı kazandı' : 'Mavi kazandı') : a > b ? 'Kazandın' : 'Kaybettin';
   $('result-note').textContent = room && room.status !== 'ready' ? 'Rakibin bağlantısı yok, bekleniyor' : 'Bu maçta çizilen bütün rotalar';
   $('again').disabled = Boolean(room?.stopped);
@@ -318,6 +321,7 @@ function openRoom(code, role, saved = null) {
       },
       start({ match: no, history: past, committed }) {
         if (room !== r) return;
+        if (!past?.length) sound.joined();
         const names = role === 0 ? [name, r.peerName] : [r.peerName, name];
         begin({ mode: 'online', side: role, names, mapId: mapFor(code, no), room: r, history: past, committed });
         if (r.status === 'connecting') strip('Maça geri dönülüyor');
@@ -325,7 +329,7 @@ function openRoom(code, role, saved = null) {
       again() {
         if (room === r && app.dataset.screen === 'result') $('result-note').textContent = `${r.peerName} tekrar oynamak istiyor`;
       },
-      quip(i) { if (room === r && QUIPS[i]) quip(QUIPS[i], false); },
+      quip(i) { if (room === r && QUIPS[i]) quip(i, false); },
       left() {
         if (room !== r) return;
         match?.stop();
@@ -367,15 +371,16 @@ function onlineSheet(invite = '') {
 }
 
 let quipTimer = 0;
-function quip(text, mine) {
+function quip(i, mine) {
   const q = $('quip');
   clearTimeout(quipTimer);
   q.hidden = true;
   void q.offsetWidth;
   const side = mine ? room.role : 1 - room.role;
   q.className = `quip${mine ? ' ben' : ''}${side === 0 ? ' kirmizi' : ''}`;
-  q.textContent = text;
+  q.textContent = QUIPS[i];
   q.hidden = false;
+  sound.quip(i, side);
   quipTimer = setTimeout(() => { q.hidden = true; }, 1900);
 }
 
@@ -414,8 +419,9 @@ async function firstTime() {
   store('yanki:ogrendi', '1');
 }
 
-addEventListener('pointerdown', () => sound.unlock(), { capture: true });
-document.addEventListener('click', (e) => { if (e.target.closest('button') && !e.target.closest('.tool, .ready')) sound.tap(); });
+// iPhone sesi parmak değerken değil, kalkarken açtırır.
+for (const t of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(t, () => sound.unlock(), { capture: true, passive: true });
+document.addEventListener('click', (e) => { if (e.target.closest('button') && !e.target.closest('.tool, .ready, #quips')) sound.tap(); });
 
 $('go-online').onclick = () => onlineSheet();
 $('go-how').onclick = () => $('d-how').showModal();
@@ -438,7 +444,7 @@ $('create').onclick = async () => {
 $('join').onclick = async () => {
   if (!onlineSupported()) return;
   const code = cleanCode($('code').value);
-  if (!isCode(code)) { $('online-error').textContent = 'Kod 6 harf ve rakamdan oluşur, örneğin ABC234.'; return; }
+  if (!isCode(code)) { $('online-error').textContent = 'Kod 6 harf ve rakamdan oluşur, örneğin ABC234.'; sound.error(); return; }
   $('d-online').close();
   await firstTime();
   joinOrResume(code);
@@ -505,7 +511,7 @@ paintSound();
 $('quips').replaceChildren(...QUIPS.map((t, i) => {
   const b = document.createElement('button');
   b.textContent = t;
-  b.onclick = () => { room?.quip(i); quip(t, true); };
+  b.onclick = () => { room?.quip(i); quip(i, true); };
   return b;
 }));
 
@@ -514,6 +520,7 @@ addEventListener('hashchange', () => {
   if (isCode(code) && code !== room?.code) { goHome(); onlineSheet(code); }
 });
 document.addEventListener('visibilitychange', () => {
+  sound.background(document.hidden);
   if (document.visibilityState === 'visible' && ['match', 'lobby'].includes(app.dataset.screen)) keepAwake(true);
 });
 
@@ -521,6 +528,7 @@ document.addEventListener('visibilitychange', () => {
 $('name').value = read('yanki:ad') ?? '';
 show('home');
 requestAnimationFrame(frame);
+sound.load();
 {
   const code = cleanCode(location.hash.slice(1));
   if (isCode(code)) {
@@ -532,4 +540,4 @@ requestAnimationFrame(frame);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { /* çevrimdışı kopya olmadan da oynanır */ });
 
 // Konsoldan bakmak ve denemek için
-window.yanki = { planner, renderer, ui, get match() { return match; }, get room() { return room; } };
+window.yanki = { planner, renderer, ui, sound, get match() { return match; }, get room() { return room; } };

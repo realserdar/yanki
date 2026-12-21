@@ -132,6 +132,7 @@ export class Match {
       : point ? 'Maç sayısı'
         : round === 1 ? 'Önceki halin artık yankın'
           : `Sahada ${round * 2} yankı var`;
+    this.sound.turn();
     this.ui.banner(`Tur ${round + 1}`, sub, { ms: 1300 });
 
     const until = this.mode === 'online' ? Date.now() + PLAN_SECONDS * 1000 : 0;
@@ -195,7 +196,7 @@ export class Match {
     if (e.type === 'fire') s.fire(e.k, e.side, !e.live);
     else if (e.type === 'bounce') s.bounce();
     else if (e.type === 'hit') {
-      s.hit(e.live);
+      s.hit(e.live, e.side);
       if (e.live) navigator.vibrate?.([35, 30, 90]);
     }
   }
