@@ -221,7 +221,8 @@ h2 { font: 400 26px/1.15 var(--display); text-wrap: balance; }
 
 /* ---- yatay ekran ve bilgisayar ---- */
 @media (min-aspect-ratio: 1/1) {
-  #app { grid-template-columns: minmax(190px, 340px) minmax(0, 1fr) minmax(230px, 340px); grid-template-rows: minmax(0, 1fr); gap: clamp(12px, 2.5vw, 40px); max-width: 1440px; margin: 0 auto; }
+  /* Önce saha yüksekliğe sığacak kadar genişler, kalanı yan sütunlar paylaşır */
+  #app { grid-template-columns: minmax(190px, 1fr) minmax(0, 73dvh) minmax(230px, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(12px, 2.5vw, 40px); max-width: 1440px; margin: 0 auto; }
   #app[data-screen="home"] { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 28px clamp(20px, 5vw, 80px); padding-inline: clamp(20px, 5vw, 80px); }
   [data-screen="home"] .home-head { align-self: end; }
   [data-screen="home"] .menu { align-self: start; max-width: 460px; }
@@ -239,9 +240,11 @@ h2 { font: 400 26px/1.15 var(--display); text-wrap: balance; }
   .hud .who { gap: 8px; max-width: 100%; text-align: right; justify-items: end; }
   .hud .foe { grid-area: 1 / 3; }
   .hud #who-me { grid-area: 3 / 1 / 4 / 4; }
-  .hud .who b { font-size: 24px; max-width: 100%; }
+  .hud .who b { font-size: clamp(18px, 1.9vw, 24px); max-width: 100%; }
   .pips i { width: 24px; height: 24px; border-width: 3px; }
   .pips.kare i { border-radius: 7px; }
+  .hud, .panel { width: 100%; max-width: 340px; }
+  .hud { justify-self: end; }
   .panel { align-content: center; gap: 14px; }
   .hint { white-space: normal; padding: 4px 8px; min-height: 52px; display: grid; align-content: center; }
   .tools { grid-template-columns: 1fr 1fr; }
