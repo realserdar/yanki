@@ -1,0 +1,17 @@
+{
+  "name": "Yankı",
+  "short_name": "Yankı",
+  "description": "Online 1v1 düello. Geçmiş turlardaki halin yanında savaşır.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E3E0EF",
+  "theme_color": "#E3E0EF",
+  "icons": [
+    { "src": "img/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/ikon-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/ikon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

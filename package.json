@@ -1,0 +1,12 @@
+{
+  "name": "yanki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Yankı: telefonda ve bilgisayarda oynanan online 1v1 düello",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "balance": "node tools/balance.mjs"
+  }
+}

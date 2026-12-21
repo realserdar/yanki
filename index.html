@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yankı: 1v1 düello</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Rotanı çiz, sesini fırlat. Geçmiş turlardaki halin yanında savaşır. Linkle açılan online 1v1.">
+<meta name="theme-color" content="#E3E0EF">
+<meta property="og:title" content="Yankı: seni düelloya çağırıyorum">
+<meta property="og:description" content="Linke dokun, indirmeden oyna. Geçmişin yanında savaşır.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://realserdar.github.io/yanki/">
+<meta property="og:image" content="https://realserdar.github.io/yanki/img/kapak.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yankı">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="img/ikon-180.png">
+<!-- Ana ekrandan açılırken görünen kapak: her iPhone ekranı için bir tane -->
+<link rel="apple-touch-startup-image" href="img/acilis-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="img/acilis-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="preload" href="fonts/dela-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-rota" viewBox="0 0 32 32"><circle cx="7" cy="25" r="4" fill="currentColor"/><path d="M7 25C7 13 17 21 18 13S22 5 27 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 5"/></symbol>
+  <symbol id="i-ciglik" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8 12q4 4 0 8M14 9q6 7 0 14M20 5q9 11 0 22"/></g></symbol>
+  <symbol id="i-koro" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 16h5M17 13q3 3 0 6M24 11q4 5 0 10M14 6q4 0 5 4M20 2q5 1 7 6M19 22q-1 4-5 4M27 24q-2 5-7 6"/></g></symbol>
+  <symbol id="i-nara" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3.4"><circle cx="16" cy="16" r="13" stroke-dasharray="6 4.2"/><circle cx="16" cy="16" r="7"/></g><circle cx="16" cy="16" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-geri" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ses" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9q2.4 3 0 6M19.5 6.5q4 5.5 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sessiz" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="m17 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-oynat" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-dur" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></symbol>
+</svg>
+
+<div id="app" data-screen="home" data-phase="plan">
+
+  <header class="home-head only-home">
+    <h1 class="logo" aria-label="Yankı"><span aria-hidden="true">YANKI</span><span aria-hidden="true">YANKI</span></h1>
+    <p class="tagline">Geçmiş turlardaki halin yanında savaşır.</p>
+  </header>
+
+  <header class="hud only-match">
+    <button class="icon" id="exit" aria-label="Maçtan çık"><svg><use href="#i-geri"/></svg></button>
+    <div class="who" id="who-me"><b></b><span class="pips" role="img"></span></div>
+    <div class="round"><b id="round-no">Tur 1</b><span id="clock"></span></div>
+    <div class="who foe" id="who-foe"><b></b><span class="pips" role="img"></span></div>
+    <button class="icon sound" data-sound aria-label="Sesi kapat"><svg><use href="#i-ses"/></svg></button>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="arena" aria-label="Oyun sahası"></canvas>
+    <div class="strip" id="strip" role="status" hidden></div>
+    <div class="banner" id="banner" aria-live="polite" hidden><strong></strong><span></span></div>
+    <div class="quip" id="quip" hidden></div>
+  </main>
+
+  <nav class="menu only-home">
+    <button class="btn big red" id="go-online">Arkadaşınla oyna</button>
+    <div class="pair">
+      <button class="btn blue" id="go-bot">Bota karşı</button>
+      <button class="btn blue" id="go-local">Aynı telefonda</button>
+    </div>
+    <div class="links">
+      <button class="link" id="go-how">Nasıl oynanır</button>
+      <button class="icon sound" data-sound aria-label="Sesi kapat"><svg><use href="#i-ses"/></svg></button>
+    </div>
+  </nav>
+
+  <section class="panel only-match">
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="bar-row">
+      <button class="icon small" id="play" aria-label="Önizlemeyi oynat"><svg><use href="#i-oynat"/></svg></button>
+      <div class="bar" id="bar" tabindex="0" role="slider" aria-label="Zaman" aria-valuemin="0" aria-valuemax="5"><i class="bar-path"></i><i class="bar-shot"></i><i class="bar-head"></i></div>
+    </div>
+    <div class="tools" id="tools">
+      <button class="tool" data-tool="rota"><svg><use href="#i-rota"/></svg><span>Rota</span><em>Çiz</em></button>
+      <button class="tool" data-tool="0"><svg><use href="#i-ciglik"/></svg><span>Çığlık</span><em></em></button>
+      <button class="tool" data-tool="1"><svg><use href="#i-koro"/></svg><span>Koro</span><em></em></button>
+      <button class="tool" data-tool="2"><svg><use href="#i-nara"/></svg><span>Nara</span><em></em></button>
+      <button class="btn ready" id="ready">Hazır</button>
+    </div>
+    <div class="wait" id="wait"><p id="wait-text"></p><div class="quips" id="quips"></div></div>
+  </section>
+
+  <section class="lobby only-lobby">
+    <p class="lobby-status" id="lobby-status" role="status"></p>
+    <div id="lobby-host">
+      <p class="code" id="lobby-code" aria-label="Oda kodu"></p>
+      <button class="btn big red" id="share">Linki gönder</button>
+      <button class="btn ghost" id="copy">Linki kopyala</button>
+    </div>
+    <button class="link" id="lobby-leave">Vazgeç</button>
+  </section>
+
+  <section class="result only-result">
+    <h2 id="result-title"></h2>
+    <canvas id="poster" role="img" aria-label="Maçın afişi: iki oyuncunun bütün rotaları üst üste"></canvas>
+    <p id="result-note" role="status"></p>
+    <button class="btn big red" id="again">Tekrar oyna</button>
+    <div class="pair">
+      <button class="btn blue" id="poster-share">Afişi paylaş</button>
+      <button class="btn ghost" id="home">Ana sayfa</button>
+    </div>
+  </section>
+</div>
+
+<dialog id="d-online" class="sheet">
+  <form method="dialog">
+    <h2 id="online-title">Arkadaşınla oyna</h2>
+    <p id="online-note">Oda kur, linki gönder. Arkadaşın dokunduğu an maç başlar, bir şey indirmez.</p>
+    <label>Adın<input id="name" maxlength="14" autocomplete="nickname" spellcheck="false"></label>
+    <button class="btn big red" id="create" value="x" type="button">Oda kur</button>
+    <div class="join" id="join-box">
+      <label>Kodun var mı?<input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"></label>
+      <button class="btn blue" id="join" type="button">Katıl</button>
+    </div>
+    <p class="error" id="online-error" role="alert"></p>
+    <button class="link" value="kapat">Kapat</button>
+  </form>
+</dialog>
+
+<dialog id="d-bot" class="sheet">
+  <form method="dialog">
+    <h2>Bot ne kadar iyi olsun?</h2>
+    <div class="levels">
+      <button class="btn ghost" value="kolay">Kolay</button>
+      <button class="btn blue" value="orta">Orta</button>
+      <button class="btn red" value="zor">Zor</button>
+    </div>
+    <button class="link" value="kapat">Kapat</button>
+  </form>
+</dialog>
+
+<dialog id="d-how" class="sheet">
+  <form method="dialog">
+    <h2>Nasıl oynanır</h2>
+    <ol class="how">
+      <li>
+        <svg viewBox="0 0 96 72" aria-hidden="true"><path d="M18 58C20 30 52 52 54 30S76 14 80 14" class="h-path"/><circle cx="18" cy="56" r="10" class="h-red"/><circle cx="80" cy="14" r="5" class="h-navy"/></svg>
+        <p><b>Rotanı çiz.</b> Karakterinden başla. 5 saniyelik yolun var, zaman parmağınla akar.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 96 72" aria-hidden="true"><circle cx="18" cy="52" r="10" class="h-red"/><g class="h-wave"><path d="M34 34q8 2 10 10M43 25q13 4 16 17M52 16q18 5 22 24"/></g><rect x="70" y="6" width="19" height="19" rx="6" class="h-blue"/></svg>
+        <p><b>Bir ses seç, nişan al.</b> Her sesten maç başına 2 hakkın var. İki plan aynı anda oynanır.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 96 72" aria-hidden="true"><circle cx="22" cy="46" r="11" class="h-ghost"/><circle cx="46" cy="38" r="11" class="h-ghost"/><circle cx="71" cy="30" r="12" class="h-red"/><circle cx="31" cy="36" r="5.5" class="h-navy"/><circle cx="55" cy="28" r="5.5" class="h-navy"/></svg>
+        <p><b>Yankın kalır.</b> Bu turda yaptığın her şey sonraki turlarda aynen tekrarlanır. Yankılar vurabilir, vurulabilir, sana siper olabilir.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 96 72" aria-hidden="true"><circle cx="48" cy="36" r="26" class="h-zone"/><path d="M22 40a26 26 0 0 0 52 0" class="h-arc"/><circle cx="48" cy="36" r="10" class="h-red"/></svg>
+        <p><b>Turu al.</b> Gerçek rakibi vur. Kimse vurulmazsa sarı alanda daha uzun kalan kazanır. 3 puan maçı bitirir.</p>
+      </li>
+    </ol>
+    <button class="btn big red" value="tamam">Anladım</button>
+  </form>
+</dialog>
+
+<dialog id="d-hand" class="sheet">
+  <form method="dialog">
+    <h2 id="hand-title"></h2>
+    <p id="hand-note"></p>
+    <button class="btn big" id="hand-ok" value="tamam">Bende, başla</button>
+  </form>
+</dialog>
+
+<dialog id="d-exit" class="sheet">
+  <form method="dialog">
+    <h2>Maçtan çıkılsın mı?</h2>
+    <p>Bu maç yarıda kalır.</p>
+    <div class="pair">
+      <button class="btn blue" value="kal">Oynamaya devam et</button>
+      <button class="btn ghost" value="cik">Maçtan çık</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript>Yankı'yı oynamak için tarayıcında JavaScript açık olmalı.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
